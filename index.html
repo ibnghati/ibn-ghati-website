@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>ابن غاطي | القائمة الرسمية</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090909;color:#fff;
+ font-family:Tahoma,Arial,sans-serif;
+}
+header{
+ text-align:center;padding:35px 15px;
+ background:radial-gradient(ellipse at top,#38200d,#090909 70%);
+ border-bottom:1px solid #332213;
+}
+.logo{font-size:43px;color:#ff851b;font-weight:bold}
+header h1{margin:8px 0;font-size:30px}
+header p{color:#aaa;margin:8px}
+.orange{color:#ff851b}
+nav{
+ display:flex;gap:9px;overflow-x:auto;padding:15px;
+ position:sticky;top:0;background:#101010;z-index:5;
+}
+nav button{
+ flex-shrink:0;border:1px solid #393939;
+ background:#1b1b1b;color:white;padding:11px 17px;
+ border-radius:25px;font-size:14px;
+}
+nav button.active{background:#ff851b;color:#111;border-color:#ff851b}
+main{max-width:850px;margin:auto;padding:20px 15px}
+.section-title{
+ font-size:23px;color:#ff851b;
+ border-right:4px solid #ff851b;
+ padding-right:12px;margin:30px 0 18px;
+}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.item{
+ background:#171717;border:1px solid #292929;
+ border-radius:15px;padding:17px 12px;
+ text-align:center;
+}
+.item h3{font-size:17px;margin:5px 0 12px}
+.item p{color:#aaa;font-size:12px}
+.price{color:#ff9a37;font-size:19px;font-weight:bold}
+.sizes{display:flex;justify-content:space-around;gap:8px}
+.sizes div{font-size:13px;color:#ddd}
+.order{
+ display:block;margin-top:12px;background:#ff851b;
+ color:#111;text-decoration:none;border-radius:9px;
+ padding:10px;font-weight:bold;
+}
+footer{
+ text-align:center;padding:35px 15px;
+ background:#151515;color:#aaa;margin-top:35px;
+}
+.whatsapp{
+ position:fixed;bottom:20px;left:18px;
+ background:#25d366;color:#111;
+ padding:14px 20px;border-radius:30px;
+ text-decoration:none;font-weight:bold;z-index:10;
+}
+@media(max-width:400px){
+ .grid{gap:8px}
+ .item{padding:13px 8px}
+ .item h3{font-size:15px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">S</div>
+ <h1>ابن غاطي</h1>
+ <p>IBN GHATI</p>
+ <p>كل ما تشتهيه في مكان واحد</p>
+ <p class="orange">أهلاً بكم في عالم ابن غاطي</p>
+</header>
+
+<nav id="nav">
+ <button class="active" onclick="show('all',this)">الكل</button>
+ <button onclick="show('banana',this)">فروزن بانانا</button>
+ <button onclick="show('corn',this)">عالم الذرة</button>
+ <button onclick="show('noodles',this)">النودلز</button>
+ <button onclick="show('croissant',this)">كرواسان</button>
+ <button onclick="show('slush',this)">سلاش</button>
+ <button onclick="show('mojito',this)">موهيتو</button>
+ <button onclick="show('snacks',this)">السناكات</button>
+</nav>
+
+<main>
+<div id="menu"></div>
+</main>
+
+<footer>
+ <h2 class="orange">ابن غاطي</h2>
+ <p>IBN GHATI</p>
+ <p>كل ما تشتهيه في مكان واحد</p>
+ <p>نستقبلكم يومياً من 3:00 مساءً إلى 1:00 ليلاً</p>
+ <p>جميع الأسعار بالدينار العراقي</p>
+</footer>
+
+<a class="whatsapp" href="#" onclick="alert('سيتم تفعيل الطلبات بعد إضافة رقم واتساب ابن غاطي');return false">
+ اطلب عبر واتساب
+</a>
+
+<script>
+const sections=[
+{
+ id:'banana',title:'عالم الفروزن بانانا',
+ items:[
+ ['فروزن بانانا كلاسيك',2500],
+ ['فروزن بانانا بالأوريو',3000],
+ ['فروزن بانانا لوتس',3500],
+ ['فروزن بانانا بيستاشيو',4000]
+ ]
+},
+{
+ id:'corn',title:'عالم الذرة',
+ items:[
+ ['ذرة مكس - وسط',3000],
+ ['ذرة مكس - كبير',5000],
+ ['ذرة ليز - وسط',3000],
+ ['ذرة ليز - كبير',5000],
+ ['ذرة دوريتوس - وسط',3000],
+ ['ذرة دوريتوس - كبير',5000],
+ ['مكس ابن غاطي',5000],
+ ['عرنوص ابن غاطي',3000]
+ ]
+},
+{
+ id:'noodles',title:'عالم النودلز',
+ items:[
+ ['نودلز كلاسيك',2000],
+ ['نودلز تشيز',2500],
+ ['نودلز ابن غاطي',3000]
+ ]
+},
+{
+ id:'croissant',title:'عالم الكرواسان',
+ items:[
+ ['كرواسان بالشوكولاتة',3000],
+ ['كرواسان باللوتس',3500],
+ ['كرواسان بالبيستاشيو',3500],
+ ['كرواسان محشي فواكه',4500]
+ ]
+},
+{
+ id:'slush',title:'عالم السلاش',
+ items:[
+ ['سلاش مانجا',2500],
+ ['سلاش باشن فروت',2500],
+ ['سلاش فراولة',2500],
+ ['سلاش بلو',2500]
+ ]
+},
+{
+ id:'mojito',title:'عالم الموهيتو',
+ items:[
+ ['موهيتو مانجو',2000],
+ ['موهيتو فراولة',2000],
+ ['موهيتو ليمون نعناع',2000],
+ ['موهيتو بلو',2000],
+ ['موهيتو باشن فروت',2000],
+ ['موهيتو رمان',2000]
+ ]
+},
+{
+ id:'snacks',title:'عالم السناكات',
+ items:[
+ ['فنكر كلاسيك',2000],
+ ['فنكر تشيزي',2500]
+ ]
+}
+];
+
+function show(category,button){
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(button)button.classList.add('active');
+ const menu=document.getElementById('menu');
+ menu.innerHTML='';
+ sections.filter(s=>category==='all'||s.id===category).forEach(section=>{
+ let html='<h2 class="section-title">'+section.title+'</h2><div class="grid">';
+ section.items.forEach(item=>{
+ html+=`
+ <div class="item">
+ <h3>${item[0]}</h3>
+ <div class="price">${item[1].toLocaleString('en-US')} د.ع</div>
+ <a class="order" href="#" onclick="alert('سيتم تفعيل الطلبات قريباً');return false">اطلب الآن</a>
+ </div>`;
+ });
+ html+='</div>';
+ menu.innerHTML+=html;
+ });
+}
+show('all',document.querySelector('nav button'));
+</script>
+</body>
+</html>
